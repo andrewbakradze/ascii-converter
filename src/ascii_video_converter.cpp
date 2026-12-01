@@ -2,9 +2,9 @@
 
 namespace ascii_converter {
 
-    void convert_image(const std::filesystem::path&,
-                       const std::filesystem::path&) {
-        throw std::logic_error("Image conversion is not implemented yet");
-    }
-
+void convert_videos(const std::filesystem::path &,
+                   const std::filesystem::path &, const RenderSettings& settings) {
+  throw std::logic_error("Image conversion is not implemented yet");
 }
+
+} // namespace ascii_converter
