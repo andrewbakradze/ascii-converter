@@ -3,6 +3,10 @@
 #include <filesystem>
 #include <optional>
 
+namespace cv {
+class Mat;
+}
+
 namespace ascii_converter {
 
 struct RenderSettings {
@@ -10,13 +14,12 @@ struct RenderSettings {
   int cell_height = 20;
   int max_columns = 250;
   std::optional<int> columns;
+  double detail_scale = 10.0;
 };
 
-constexpr int cell_width = 10;
-constexpr int cell_height = 20;
-constexpr int max_columns = 250;
-
 enum class Mode { image, video };
+
+cv::Mat render_ascii(const cv::Mat &image, const RenderSettings &settings);
 
 void convert_image(const std::filesystem::path &input,
                    const std::filesystem::path &output, const RenderSettings& settings);
