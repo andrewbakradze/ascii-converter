@@ -22,10 +22,12 @@ enum class Mode { image, video };
 cv::Mat render_ascii(const cv::Mat &image, const RenderSettings &settings);
 
 void convert_image(const std::filesystem::path &input,
-                   const std::filesystem::path &output, const RenderSettings& settings);
+                   const std::filesystem::path &output,
+                   const RenderSettings &settings);
 
 void convert_videos(const std::filesystem::path &input,
-                    const std::filesystem::path &output, const RenderSettings& settings);
+                    const std::filesystem::path &output,
+                    const RenderSettings &settings);
 
 void convert_to_ascii(Mode mode, const std::filesystem::path &input,
                       const std::filesystem::path &output,

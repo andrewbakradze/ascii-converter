@@ -3,7 +3,8 @@
 namespace ascii_converter {
 
 void convert_to_ascii(Mode mode, const std::filesystem::path &input,
-                      const std::filesystem::path &output, const RenderSettings& settings) {
+                      const std::filesystem::path &output,
+                      const RenderSettings &settings) {
   switch (mode) {
   case Mode::image:
     convert_image(input, output, settings);

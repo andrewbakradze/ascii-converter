@@ -19,11 +19,15 @@ void print_help(std::ostream &out) {
       << "  ascii_converter video <input> <output> [options]\n"
       << "  ascii_converter [image|video] --help\n\n"
       << "Render options (use --flag value or --flag=value):\n"
-      << "  --cell-width <px>      Character cell width (default: " << defaults.cell_width << ")\n"
-      << "  --cell-height <px>     Character cell height (default: " << defaults.cell_height << ")\n"
+      << "  --cell-width <px>      Character cell width (default: "
+      << defaults.cell_width << ")\n"
+      << "  --cell-height <px>     Character cell height (default: "
+      << defaults.cell_height << ")\n"
       << "  --columns <n>          Set the number of columns explicitly\n"
-      << "  --max-columns <n>      Cap automatic columns (default: " << defaults.max_columns << ")\n"
-      << "  --detail-scale <x>     Scale automatic columns (default: " << defaults.detail_scale << ")\n";
+      << "  --max-columns <n>      Cap automatic columns (default: "
+      << defaults.max_columns << ")\n"
+      << "  --detail-scale <x>     Scale automatic columns (default: "
+      << defaults.detail_scale << ")\n";
 }
 
 bool is_help(std::string_view argument) {
@@ -65,7 +69,8 @@ ascii_converter::RenderSettings parse_render_settings(int argc, char *argv[]) {
     std::string_view value;
     if (separator != std::string_view::npos) {
       value = argument.substr(separator + 1);
-    } else if (index + 1 < argc && !std::string_view{argv[index + 1]}.starts_with("--")) {
+    } else if (index + 1 < argc &&
+               !std::string_view{argv[index + 1]}.starts_with("--")) {
       value = argv[++index];
     }
 
