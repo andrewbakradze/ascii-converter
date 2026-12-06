@@ -3,7 +3,6 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
-#include <opencv2/core.hpp>
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
 #include <stdexcept>
@@ -27,9 +26,6 @@ cv::Mat read_image(const std::filesystem::path &input) {
 namespace ascii_converter {
 
 cv::Mat render_ascii(const cv::Mat &image, const RenderSettings &settings) {
-  if (image.empty() || image.dims != 2 || image.type() != CV_8UC3) {
-    throw std::invalid_argument("Expected a non-empty BGR image");
-  }
   if (settings.cell_width <= 0 || settings.cell_height <= 0 ||
       settings.max_columns <= 0 ||
       (settings.columns && *settings.columns <= 0) ||

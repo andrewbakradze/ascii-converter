@@ -2,10 +2,7 @@
 
 #include <filesystem>
 #include <optional>
-
-namespace cv {
-class Mat;
-}
+#include <opencv2/core.hpp>
 
 namespace ascii_converter {
 
@@ -17,8 +14,6 @@ struct RenderSettings {
   double detail_scale = 10.0;
 };
 
-enum class Mode { image, video };
-
 cv::Mat render_ascii(const cv::Mat &image, const RenderSettings &settings);
 
 void convert_image(const std::filesystem::path &input,
@@ -29,7 +24,7 @@ void convert_videos(const std::filesystem::path &input,
                     const std::filesystem::path &output,
                     const RenderSettings &settings);
 
-void convert_to_ascii(Mode mode, const std::filesystem::path &input,
+void convert_to_ascii(const std::string& mode, const std::filesystem::path &input,
                       const std::filesystem::path &output,
                       const RenderSettings &settings);
 

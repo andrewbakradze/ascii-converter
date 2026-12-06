@@ -1,6 +1,4 @@
 #include "ascii_converter.h"
-
-#include <opencv2/core.hpp>
 #include <opencv2/videoio.hpp>
 #include <stdexcept>
 

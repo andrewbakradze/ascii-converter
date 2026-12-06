@@ -2,16 +2,15 @@
 
 namespace ascii_converter {
 
-void convert_to_ascii(Mode mode, const std::filesystem::path &input,
+void convert_to_ascii(const std::string& mode, const std::filesystem::path &input,
                       const std::filesystem::path &output,
                       const RenderSettings &settings) {
-  switch (mode) {
-  case Mode::image:
+  if (mode == "image") {
     convert_image(input, output, settings);
-    break;
-  case Mode::video:
+  } else if (mode == "video") {
     convert_videos(input, output, settings);
-    break;
+  } else {
+    throw std::invalid_argument("Invalid mode: '" + mode + "'");
   }
 }
 
